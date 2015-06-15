@@ -4,6 +4,8 @@ Dokumentationen nedan går igenom steg för steg hur DFlow installeras inom föl
 
 Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
+Med [ANVÄNDARNAMN] menas den användare ni vill använda er av för att installera och köra dFlow (ex. 'rails', 'installer', ...)
+
 ## Installera Ubuntu
 (Detta steg går jag inte igenom i klartext, då förfarandet skiljer sig mellan miljöer, och inte har någon relevans för applikationen som sådan.)
 
@@ -16,3 +18,17 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 `sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3`
 
 `\curl -sSL https://get.rvm.io | sudo bash -s stable --ruby`
+
+###Följ eventuella instruktioner.
+
+### Lägg till användaren i RVM gruppen
+`sudo adduser [username] rvm`
+
+### Kör RVM via korrekt katalog
+`source /usr/local/rvm/scripts/rvm`
+
+### Logga ut (För att användarrättigheterna ska laddas om)
+`exit`
+
+### Logga in igen
+##
