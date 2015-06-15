@@ -12,3 +12,7 @@ Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
 ## Installera RVM (Ruby Version Manager)
 RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekommenderade verktyget för både utvecklings och produktionsmiljöer.
+
+`sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3`
+
+`\curl -sSL https://get.rvm.io | sudo bash -s stable --ruby`
