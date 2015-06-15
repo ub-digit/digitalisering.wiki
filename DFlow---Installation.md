@@ -22,7 +22,7 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 ###Följ eventuella instruktioner.
 
 ### Lägg till användaren i RVM gruppen
-`sudo adduser [username] rvm`
+`sudo adduser [ANVÄNDARNAMN] rvm`
 
 ### Kör RVM via korrekt katalog
 `source /usr/local/rvm/scripts/rvm`
@@ -39,3 +39,18 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 
 ## Installera PostgreSQL
 
+`sudo apt-get install postgresql postgresql-contrib`
+
+Om du får ett Locale error, lägg till följande i slutet på "/etc/environment":
+`LC_ALL="en_US.utf-8"`
+
+Om du får meddelande om add kluster ej existerar, kör följande: 
+`sudo pg_createcluster 9.3 main --start`
+
+### Skapa användare
+``sudo su - postgres
+
+createuser <username> --createdb --createrole --pwprompt``
+
+### Skapa databas
+`createdb dflow_production`
