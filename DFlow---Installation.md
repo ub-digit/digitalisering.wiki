@@ -64,3 +64,8 @@ local    all     all    trust
 
 ..
 ``
+
+Starta om postgresql
+
+`sudo service postgresql restart`
+
