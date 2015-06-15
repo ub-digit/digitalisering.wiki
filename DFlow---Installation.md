@@ -1,6 +1,6 @@
 Dokumentationen nedan går igenom steg för steg hur DFlow installeras inom följande servermiljö:
 * Ubuntu 14.04.2
-* PostgreSQL 9.4
+* PostgreSQL 9.3
 
 Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
@@ -31,4 +31,11 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 `exit`
 
 ### Logga in igen
-##
+
+### Installera korrekt ruby version för dFlow
+
+`rvm install 2.1.5`
+`rvm use 2.1.5 ++default`
+
+## Installera PostgreSQL
+
