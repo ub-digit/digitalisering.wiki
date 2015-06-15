@@ -58,11 +58,7 @@ createuser <username> --createdb --createrole --pwprompt``
 Lägg till följande i /etc/postgresql/9.3/main/pg_hba.conf för att ge samtliga interna anslutningar tillgång till databasen. OBS: Detta är inte rekommenderad praxis, sätt upp produktionsdatabaser i samråd med systemarkitekten!
 
 ``
-..
-
 local    all     all    trust
-
-..
 ``
 
 Starta om postgresql
