@@ -1,4 +1,4 @@
-Dokumentationen nedan går igenom steg för steg hur DFlow installeras inom följande servermiljö:
+Dokumentationen nedan går igenom steg för steg hur följande servermiljö installeras för att köra DFlow.
 * Ubuntu 14.04.2
 * PostgreSQL 9.3
 
