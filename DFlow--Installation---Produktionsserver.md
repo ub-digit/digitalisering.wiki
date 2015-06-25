@@ -80,16 +80,25 @@ Skapa config filen för dflow
 
 Utgå från följande filinnehåll:
 
-> <VirtualHost *:80>
->     ServerName *dflow.mydomain.com*
->     PassengerRuby /usr/local/rvm/rubies/ruby-2.1.5/bin/ruby
->     DocumentRoot /data/dFlow/current/public
->     <Directory /data/dFlow/current/public>
->        AllowOverride all
->        Options -MultiViews
->   Require all granted
->     </Directory>
-> </VirtualHost>
+ <VirtualHost *:80>
+
+     ServerName *dflow.mydomain.com*
+
+     PassengerRuby /usr/local/rvm/rubies/ruby-2.1.5/bin/ruby
+
+     DocumentRoot /data/dFlow/current/public
+
+     <Directory /data/dFlow/current/public>
+
+        AllowOverride all
+
+        Options -MultiViews
+
+        Require all granted
+
+     </Directory>
+
+ </VirtualHost>
 
 
 Byt ut följande information i filen:
