@@ -63,3 +63,21 @@ HTTPS:
  2. Ange adress samt api nyckel till dFile, ifall den applikationen används som filhanterare. Uppsättning av dFile dokumenteras separat.
  3. Ange vilka api-användare som ska finnas (api_key_users). Värdet består av en lista av api_keys, som vardera kan ha ett eget användarnamn och en egen roll med olika rättigheter (Rättigheter specificeras i config.yml). För att få igång applikationen kan ursprungsvärdet användas.
 
+3. Kopiera filen till produktionsservern
+
+ ``scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml``
+
+## Definiera användare via passwd fil
+
+Då användare skapas via DFlow gränssnittet, förutsätts att användaren redan finns registrerad och autentisieras via den externa tjänst som hänvisas till i config/config_secret.yml
+
+För att skapa användare som ska kunna logga in utan att behöva logga in via en sådan tjänst, läggs användarna in i config/passwd. 
+
+1. Kopiera filen config/passwd.sample till config/passwd
+
+``cp config/passwd.sample config/passwd``
+
+2. Skapa användare genom att anropa scriptet add_user.rb
+
+``./add_user.rb``
+
