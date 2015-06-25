@@ -34,3 +34,5 @@ HTTPS:
  1. Byt ut 'stagingserver.com' till den domän/IP som dFlow ska köras ifrån
  2. Byt ut 'user' till den användare som kör dFlow (Samma som under serverinstallationen lämpligen)
  3. Byt ut '/remote/path/to/app' till den absoluta sökvägen på servern där appen ska placeras.
+ 4. Byt ut 'user' i '/home/user/tmp' till den användare som ska köra dFlow.
+
