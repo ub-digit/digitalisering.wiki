@@ -76,8 +76,9 @@ För att skapa användare som ska kunna logga in utan att behöva logga in via e
 1. Kopiera filen config/passwd.sample till config/passwd
 
 ``cp config/passwd.sample config/passwd``
-
 2. Skapa användare genom att anropa scriptet add_user.rb
 
 ``./add_user.rb``
+3. Kopiera filen till produktionsservern
 
+``scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd``
