@@ -30,9 +30,20 @@ HTTPS:
 ``cp config/deploy/production.rb.sample config/deploy/production.rb``
 
 
-3. Öppna filen och gör följande ändringar:
+3. Öppna config/deploy/production.rb och gör följande ändringar:
  1. Byt ut 'stagingserver.com' till den domän/IP som dFlow ska köras ifrån
  2. Byt ut 'user' till den användare som kör dFlow (Samma som under serverinstallationen lämpligen)
  3. Byt ut '/remote/path/to/app' till den absoluta sökvägen på servern där appen ska placeras.
  4. Byt ut 'user' i '/home/user/tmp' till den användare som ska köra dFlow.
 
+
+## Skapa konfigurationsfil för databaskoppling
+
+1. Kopiera filen config/database.yml.sample till config/database.yml
+
+``cp config/database.yml.sample config/database.yml``
+
+2. Öppna config/database.yml och gör följande ändringar under delen som heter 'production':
+ 1. But ut värdet för nyckeln 'database' till databasnamnet för dFlow (enligt instruktion dflow_production).
+ 2. Byt ut värdet för nyckeln 'username' till användarnamnet för databaskopplingen (enligt instruktion postgres)
+ 3. Byt ut värdet för nyckeln 'password' till lösenordet för angiven användare (enligt instruktion: tomt)
