@@ -76,29 +76,21 @@ Installera extension som behövs för att köra postgres via rails
 
 Skapa config filen för dflow
 
-``/etc/apache2config/sites-available/dflow``
+``/etc/apache2config/sites-available/dflow.conf``
+
+Installera passenger
+
+``gem install passenger``
+
+``sudo apt-get install libcurl4-openssl-dev``
+
+``sudo apt-get install apache2-threaded-dev``
+
+``passenger-install-apache2-module``
+
+Ifall du promptas att installera missing libraries, följ instruktionerna.
 
 Utgå från följande filinnehåll:
-
- <VirtualHost *:80>
-
-     ServerName *dflow.mydomain.com*
-
-     PassengerRuby /usr/local/rvm/rubies/ruby-2.1.5/bin/ruby
-
-     DocumentRoot /data/dFlow/current/public
-
-     <Directory /data/dFlow/current/public>
-
-        AllowOverride all
-
-        Options -MultiViews
-
-        Require all granted
-
-     </Directory>
-
- </VirtualHost>
 
 
 Byt ut följande information i filen:
@@ -106,3 +98,15 @@ Byt ut följande information i filen:
 1. ServerName - Domännamn för dFlow
 2. PassengerRuby - Kan kopieras från 'which ruby'
 3. DocumentRoot, Directory - Ska peka på <dflow-mappen>/current/public
+
+Stäng av standardsiten
+
+``sudo a2dissite 000-default``
+
+Aktivera dflow
+
+``sudo a2endite dflow``
+
+Ladda om apache
+
+``sudo service apache2 reload``
