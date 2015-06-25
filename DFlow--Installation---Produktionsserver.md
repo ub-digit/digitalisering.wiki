@@ -65,3 +65,7 @@ Starta om postgresql
 
 `sudo service postgresql restart`
 
+
+Installera extension som behövs för att köra postgres via rails
+
+``sudo apt-get install libpq-dev``
