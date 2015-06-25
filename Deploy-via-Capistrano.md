@@ -82,3 +82,16 @@ För att skapa användare som ska kunna logga in utan att behöva logga in via e
 3. Kopiera filen till produktionsservern
 
 ``scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd``
+
+# Testa ifall capistrano är fullt och korrekt konfigurerat
+
+För att testa konfigurationen kör deploy kommandot följt av ':check'. Detta utför ingenting, utan testar bara att git repositoriet går att komma åt, mappar går att skapa och att delade filer finns tillgängliga på servern.
+
+``cap production deploy:check``
+
+# Produktionssätt DFlow
+
+Kommandot 'cap production deploy' kommer att genomföra en produktionssättning enligt regelverket som är definierat i config/deploy/production.rb. Ifall santliga steg går igenom har scriptet fungerat, vissa felmeddelanden kan uppstå under scriptets gång, detta är normalt och inte kritiskt.
+
+``cap production deploy``
+
