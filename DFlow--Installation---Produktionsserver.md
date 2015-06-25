@@ -69,3 +69,17 @@ Starta om postgresql
 Installera extension som behövs för att köra postgres via rails
 
 ``sudo apt-get install libpq-dev``
+
+##Installera Apache
+
+``sudo apt-get install apache2``
+
+Skapa config filen för dflow
+
+``/etc/apache2config/sites-available/dflow``
+
+Byt ut följande information i filen:
+
+1. ServerName - Domännamn för dFlow
+2. PassengerRuby - Kan kopieras från 'which ruby'
+3. DocumentRoot, Directory - Ska peka på <dflow-mappen>/current/public
