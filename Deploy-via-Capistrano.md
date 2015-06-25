@@ -44,6 +44,22 @@ HTTPS:
 ``cp config/database.yml.sample config/database.yml``
 
 2. Öppna config/database.yml och gör följande ändringar under delen som heter 'production':
- 1. But ut värdet för nyckeln 'database' till databasnamnet för dFlow (enligt instruktion dflow_production).
+ 1. Byt ut värdet för nyckeln 'database' till databasnamnet för dFlow (enligt instruktion dflow_production).
  2. Byt ut värdet för nyckeln 'username' till användarnamnet för databaskopplingen (enligt instruktion postgres)
  3. Byt ut värdet för nyckeln 'password' till lösenordet för angiven användare (enligt instruktion: tomt)
+
+2. Kopiera filen till produktionsservern
+
+ ``scp config/database.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/database.yml``
+
+## Skapa konfigurationsfil för api-nycklar och liknande
+
+1. Kopiera filen config/config_secret.yml.sample till config/config_secret.yml
+
+``cp config/config_secret.yml.sample config/config_secret.yml``
+
+2. Ändra värden i filen (Komplett dokumentation om den här konfigurationsfilen skrivs separat från installationsdokumentationen.)
+ 1. Ange en external_auth_url, om sådan finns (Länk till en tjänst som tar parameterar 'username' och 'password', och därefter returnerar true eller false beroende på om inloggning lyckades.) Finns ingen sådan tjänst att tillgå måste användare skapas via passwd filen (Beskrivs separat).
+ 2. Ange adress samt api nyckel till dFile, ifall den applikationen används som filhanterare. Uppsättning av dFile dokumenteras separat.
+ 3. Ange vilka api-användare som ska finnas (api_key_users). Värdet består av en lista av api_keys, som vardera kan ha ett eget användarnamn och en egen roll med olika rättigheter (Rättigheter specificeras i config.yml). För att få igång applikationen kan ursprungsvärdet användas.
+
