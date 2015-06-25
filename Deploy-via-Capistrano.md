@@ -23,6 +23,14 @@ HTTPS:
 ## Skapa konfigurationsfil för capistrano
 1. Gå till dFlow mappen
 
-´´ cd dFlow``
+``cd dFlow``
 
-2. 
+2. Kopiera filen config/deploy/production.rb.sample till production.rb
+
+``cp config/deploy/production.rb.sample config/deploy/production.rb``
+
+
+3. Öppna filen och gör följande ändringar:
+ 1. Byt ut 'stagingserver.com' till den domän/IP som dFlow ska köras ifrån
+ 2. Byt ut 'user' till den användare som kör dFlow (Samma som under serverinstallationen lämpligen)
+ 3. Byt ut '/remote/path/to/app' till den absoluta sökvägen på servern där appen ska placeras.
