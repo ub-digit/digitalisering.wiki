@@ -11,6 +11,7 @@ För att kunna deploya DFlow_ember, behöver repositoriet klonas och kompileras,
 För att kompilera dFlow_ember behövs:
 
 Node.js
+NPM
 Bower
 
 **Installera Node.js**
@@ -20,6 +21,10 @@ Använd med fördel NVM (Node Version Manager)
 Goda instruktioner finns här:
 
 [https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps#installation](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps#installation)
+
+**Installera NPM**
+
+    npm install -g npm
 
 **Installera bower**
 
