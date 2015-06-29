@@ -122,7 +122,7 @@ Utgå från följande filinnehåll:
       # !!! Be sure to point DocumentRoot to 'public'!
       DocumentRoot /somewhere/public
       PassengerRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
-      SetEnv SECRET_KEY_BASE 10309218302180318203812038212109382108302198309811231b
+      SetEnv SECRET_KEY_BASE <nyckel från 'rake secret'>
       RailsEnv production
       <Directory /somewhere/public>
          # This relaxes Apache security settings.
