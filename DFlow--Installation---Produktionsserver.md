@@ -88,40 +88,62 @@ Ifall du promptas att installera missing libraries, följ instruktionerna.
 
 Skapa filen /etc/apache2/mods-available/passenger.load med följande innehåll:
 
-``LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11/buildout/apache2/mod_passenger.so``
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11/buildout/apache2/mod_passenger.so
 
 **OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
 
 Skapa filen /etc/apache2/mods-available/passenger.conf med följande innehåll:
 
-<IfModule mod_passenger.c>
+    <IfModule mod_passenger.c>
      PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11
      PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
-   </IfModule>
+    </IfModule>
+
+Aktivera passenger
+
+    sudo a2enmod passenger
 
 **OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
 
 Skapa config filen för dflow
 
-``/etc/apache2config/sites-available/dflow.conf``
+    /etc/apache2config/sites-available/dflow.conf
 
 Utgå från följande filinnehåll:
 
+    <VirtualHost *:80>
+      ServerName www.yourhost.com
+      # !!! Be sure to point DocumentRoot to 'public'!
+      DocumentRoot /somewhere/public
+      PassengerRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
+      SetEnv SECRET_KEY_BASE 10309218302180318203812038212109382108302198309811231b
+      RailsEnv production
+      <Directory /somewhere/public>
+         # This relaxes Apache security settings.
+         AllowOverride all
+         # MultiViews must be turned off.
+         Options -MultiViews
+         # Uncomment this if you're on Apache >= 2.4:
+         #Require all granted
+      </Directory>
+   </VirtualHost>
 
 Byt ut följande information i filen:
 
 1. ServerName - Domännamn för dFlow
 2. PassengerRuby - Kan kopieras från 'which ruby'
 3. DocumentRoot, Directory - Ska peka på <dflow-mappen>/current/public
+4. Byt ut secret key base mot en genererad nyckel, kör ``rake secret`` från rails root för att skapa en sådan.
+
 
 Stäng av standardsiten
 
-``sudo a2dissite 000-default``
+    sudo a2dissite 000-default
 
 Aktivera dflow
 
-``sudo a2endite dflow``
+    sudo a2ensite dflow
 
 Ladda om apache
 
-``sudo service apache2 reload``
+    sudo service apache2 restart
