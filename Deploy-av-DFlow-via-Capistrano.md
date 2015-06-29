@@ -50,7 +50,7 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
 2. Kopiera filen till produktionsservern
 
-    scp config/database.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/database.yml
+    scp config/database.yml remote-user@server-address:/sökväg till dFlow på servern/shared/config/database.yml
 
 ## Skapa konfigurationsfil för api-nycklar och liknande
 
