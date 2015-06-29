@@ -4,7 +4,7 @@ Dokumentationen nedan går igenom steg för steg hur följande servermiljö inst
 * Apache 2.4.7
 * Phusion Passenger 5.0.11
 * RVM 1.26.11
-* ruby 2.1.5
+* Ruby 2.1.5
 
 Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
