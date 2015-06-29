@@ -14,79 +14,80 @@ Med [ANVÄNDARNAMN] menas den användare ni vill använda er av för att install
 (Detta steg går jag inte igenom i klartext, då förfarandet skiljer sig mellan miljöer, och inte har någon relevans för applikationen som sådan.)
 
 ## Se till att installationen är uppdaterad
-`sudo apt-get install`
+    sudo apt-get install
 
 ## Installera RVM (Ruby Version Manager)
 RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekommenderade verktyget för både utvecklings och produktionsmiljöer.
 
-`sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3`
+    sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys D39DC0E3
 
-`\curl -sSL https://get.rvm.io | sudo bash -s stable --ruby`
+    \curl -sSL https://get.rvm.io | sudo bash -s stable --ruby
 
 ###Följ eventuella instruktioner.
 
 ### Lägg till användaren i RVM gruppen
-`sudo adduser [ANVÄNDARNAMN] rvm`
+    sudo adduser [ANVÄNDARNAMN] rvm
 
 ### Kör RVM via korrekt katalog
-`source /usr/local/rvm/scripts/rvm`
+    source /usr/local/rvm/scripts/rvm
 
 ### Logga ut (För att användarrättigheterna ska laddas om)
-`exit`
+    exit
 
 ### Logga in igen
 
 ### Installera korrekt ruby version för dFlow
 
-`rvm install 2.1.5`
-`rvm use 2.1.5 ++default`
+    rvm install 2.1.5
+    rvm use 2.1.5 ++default
 
 ## Installera PostgreSQL
 
-`sudo apt-get install postgresql postgresql-contrib`
+    sudo apt-get install postgresql postgresql-contrib
 
 Om du får ett Locale error, lägg till följande i slutet på "/etc/environment":
-`LC_ALL="en_US.utf-8"`
+    LC_ALL="en_US.utf-8"
 
 Om du får meddelande om add kluster ej existerar, kör följande: 
-`sudo pg_createcluster 9.3 main --start`
+    sudo pg_createcluster 9.3 main --start
 
 ### Skapa användare
-``sudo su - postgres
+    sudo su - postgres
 
 createuser <username> --createdb --createrole --pwprompt``
 
 ### Skapa databas
-`createdb dflow_production`
+    createdb dflow_production
 
 Lägg till följande i /etc/postgresql/9.3/main/pg_hba.conf för att ge samtliga interna anslutningar tillgång till databasen. OBS: Detta är inte rekommenderad praxis, sätt upp produktionsdatabaser i samråd med systemarkitekten!
 
-``
-local    all     all    trust
-``
+    ``
+    local    all     all    trust
+    ..
+** OBS - trust kan krävas på ytterligare rader i konfigurationen, ska försöka reda ut vad som krävs exakt.**
 
 Starta om postgresql
 
-`sudo service postgresql restart`
+    sudo service postgresql restart
 
 
 Installera extension som behövs för att köra postgres via rails
 
-``sudo apt-get install libpq-dev``
+    sudo apt-get install libpq-dev
 
 ##Installera Apache
 
-``sudo apt-get install apache2``
+    sudo apt-get install apache2
 
 Installera passenger
 
-``gem install passenger``
+    gem install passenger
 
-``sudo apt-get install libcurl4-openssl-dev``
+    sudo apt-get install libcurl4-openssl-dev
 
-``sudo apt-get install apache2-threaded-dev``
+    sudo apt-get install apache2-threaded-dev
 
-``passenger-install-apache2-module``
+    passenger-install-apache2-module
 
 Ifall du promptas att installera missing libraries, följ instruktionerna.
 
