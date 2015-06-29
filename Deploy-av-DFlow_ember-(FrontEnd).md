@@ -47,3 +47,48 @@ Goda instruktioner finns här:
     cd dFlow_ember
     npm install
     bower install
+
+**Skapa konfigurationsfil**
+
+    cp config/environment.js.sample config/environment.js
+
+**Uppdatera konfigurationsfil**
+
+I konfigurationsfilens 'production'-block ( if (environment === 'production') {), byt ut 'production-server.example.com' mot DFlows domännamn.
+
+**Kompilera applikationen**
+
+ember build --environment production
+
+**Kopiera /dist katalogen**
+
+Samtliga filer som nehövs för DFlow_ember finns nu i mappen /dist . Kopiera mappen till lämplig plats på servern, och konfigurera en apache-site att gå mot den katalogen.
+
+**Skapa site**
+
+Skapa filen /etc/apache2/sites-available/dflow_ember.conf
+
+Mall-data:
+
+    <VirtualHost *:80>
+     ServerName dflow.jc.ub.gu.se       
+     DocumentRoot /data/dFlow_ember               
+     <Directory /data/dFlow_ember>         
+       # This relaxes Apache security settings.
+       AllowOverride all
+       # MultiViews must be turned off.
+       Options -MultiViews
+       # Uncomment this if you're on Apache >= 2.4:
+       Require all granted
+     </Directory>
+    </VirtualHost>
+
+Byt ut ServerName(domännamn), DocumentRoot(innehållet i dist katalogen) och Directory(innehållet i dist katalogen) så det matchar era förutsättningar.
+
+**Aktivera siten**
+
+    sudo a2ensite dflow_ember.conf
+
+**Ladda om apache**
+
+    sudo service apache2 reload
