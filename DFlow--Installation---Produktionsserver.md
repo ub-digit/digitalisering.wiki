@@ -74,10 +74,6 @@ Installera extension som behövs för att köra postgres via rails
 
 ``sudo apt-get install apache2``
 
-Skapa config filen för dflow
-
-``/etc/apache2config/sites-available/dflow.conf``
-
 Installera passenger
 
 ``gem install passenger``
@@ -89,6 +85,25 @@ Installera passenger
 ``passenger-install-apache2-module``
 
 Ifall du promptas att installera missing libraries, följ instruktionerna.
+
+Skapa filen /etc/apache2/mods-available/passenger.load med följande innehåll:
+
+``LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11/buildout/apache2/mod_passenger.so``
+
+**OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
+
+Skapa filen /etc/apache2/mods-available/passenger.conf med följande innehåll:
+
+<IfModule mod_passenger.c>
+     PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11
+     PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
+   </IfModule>
+
+**OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
+
+Skapa config filen för dflow
+
+``/etc/apache2config/sites-available/dflow.conf``
 
 Utgå från följande filinnehåll:
 
