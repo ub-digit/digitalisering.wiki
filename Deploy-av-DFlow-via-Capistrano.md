@@ -13,21 +13,21 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 2. Gå till lämplig mapp
 3. Klona repositoryt från git, via SSH eller HTTPS
 
-SSH: 
-``git clone git@github.com:ub-digit/dFlow.git``
+    SSH: 
+    git clone git@github.com:ub-digit/dFlow.git
 
-HTTPS: 
-``git clone https://github.com/ub-digit/dFlow.git``
+    HTTPS: 
+    git clone https://github.com/ub-digit/dFlow.git
 
 
 ## Skapa konfigurationsfil för capistrano
 1. Gå till dFlow mappen
 
-``cd dFlow``
+    cd dFlow
 
 2. Kopiera filen config/deploy/production.rb.sample till production.rb
 
-``cp config/deploy/production.rb.sample config/deploy/production.rb``
+    cp config/deploy/production.rb.sample config/deploy/production.rb
 
 
 3. Öppna config/deploy/production.rb och gör följande ändringar:
@@ -41,7 +41,7 @@ HTTPS:
 
 1. Kopiera filen config/database.yml.sample till config/database.yml
 
-``cp config/database.yml.sample config/database.yml``
+    cp config/database.yml.sample config/database.yml
 
 2. Öppna config/database.yml och gör följande ändringar under delen som heter 'production':
  1. Byt ut värdet för nyckeln 'database' till databasnamnet för dFlow (enligt instruktion dflow_production).
@@ -50,13 +50,13 @@ HTTPS:
 
 2. Kopiera filen till produktionsservern
 
- ``scp config/database.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/database.yml``
+    scp config/database.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/database.yml
 
 ## Skapa konfigurationsfil för api-nycklar och liknande
 
 1. Kopiera filen config/config_secret.yml.sample till config/config_secret.yml
 
-``cp config/config_secret.yml.sample config/config_secret.yml``
+    cp config/config_secret.yml.sample config/config_secret.yml``
 
 2. Ändra värden i filen (Komplett dokumentation om den här konfigurationsfilen skrivs separat från installationsdokumentationen.)
  1. Ange en external_auth_url, om sådan finns (Länk till en tjänst som tar parameterar 'username' och 'password', och därefter returnerar true eller false beroende på om inloggning lyckades.) Finns ingen sådan tjänst att tillgå måste användare skapas via passwd filen (Beskrivs separat).
@@ -65,7 +65,7 @@ HTTPS:
 
 3. Kopiera filen till produktionsservern
 
- ``scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml``
+    scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml
 
 ## Definiera användare via passwd fil
 
@@ -75,23 +75,23 @@ För att skapa användare som ska kunna logga in utan att behöva logga in via e
 
 1. Kopiera filen config/passwd.sample till config/passwd
 
-``cp config/passwd.sample config/passwd``
+    cp config/passwd.sample config/passwd
 2. Skapa användare genom att anropa scriptet add_user.rb
 
-``./add_user.rb``
+    ./add_user.rb
 3. Kopiera filen till produktionsservern
 
-``scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd``
+    scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd
 
 # Testa ifall capistrano är fullt och korrekt konfigurerat
 
 För att testa konfigurationen kör deploy kommandot följt av ':check'. Detta utför ingenting, utan testar bara att git repositoriet går att komma åt, mappar går att skapa och att delade filer finns tillgängliga på servern.
 
-``cap production deploy:check``
+    cap production deploy:check
 
 # Produktionssätt DFlow
 
 Kommandot 'cap production deploy' kommer att genomföra en produktionssättning enligt regelverket som är definierat i config/deploy/production.rb. Ifall santliga steg går igenom har scriptet fungerat, vissa felmeddelanden kan uppstå under scriptets gång, detta är normalt och inte kritiskt.
 
-``cap production deploy``
+    cap production deploy
 
