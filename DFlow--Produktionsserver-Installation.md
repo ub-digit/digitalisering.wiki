@@ -59,10 +59,11 @@ createuser <username> --createdb --createrole --pwprompt``
 ### Skapa databas
     createdb dflow_production
 
-Lägg till följande i /etc/postgresql/9.3/main/pg_hba.conf för att ge samtliga interna anslutningar tillgång till databasen. OBS: Detta är inte rekommenderad praxis, sätt upp produktionsdatabaser i samråd med systemarkitekten!
+Lägg till följande i /etc/postgresql/9.3/main/pg_hba.conf för att ge samtliga interna anslutningar tillgång till databasen. 
+OBS: Detta är inte nödvändigtvis rekommenderad praxis, sätt upp produktionsdatabaser i samråd med systemarkitekt!
 
     ``
-    local    all     all    trust
+    host    all             all             127.0.0.1/32            trust
     ..
 ** OBS - trust kan krävas på ytterligare rader i konfigurationen, ska försöka reda ut vad som krävs exakt.**
 
