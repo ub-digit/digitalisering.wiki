@@ -2,7 +2,7 @@ Nedan följer ett antal dokument som beskriver hur installation av DFlow samt DF
 
 # Serverinstallation
 
-För att installera en server från scratch, för en av applikationerne eller båda, se:
-
 [Produktionsserver Installation](https://github.com/ub-digit/digitalisering/wiki/Produktionsserver-Installation)
+
+# Installation av DFlow
 
