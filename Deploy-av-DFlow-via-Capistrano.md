@@ -65,7 +65,7 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
 3. Kopiera filen till produktionsservern
 
-    scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml
+    ``scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml``
 
 ## Definiera användare via passwd fil
 
@@ -81,7 +81,7 @@ För att skapa användare som ska kunna logga in utan att behöva logga in via e
     ./add_user.rb
 3. Kopiera filen till produktionsservern
 
-    scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd
+    ``scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd``
 
 # Testa ifall capistrano är fullt och korrekt konfigurerat
 
