@@ -7,3 +7,8 @@ Nedan följer ett antal dokument som beskriver hur installation av DFlow samt DF
 # Installation av DFlow
 
 [Deploy av DFlow via Capistrano](https://github.com/ub-digit/digitalisering/wiki/Deploy-av-DFlow-via-Capistrano)
+
+[Deploy av dFlow_ember (FrontEnd)](https://github.com/ub-digit/digitalisering/wiki/Deploy-av-DFlow_ember-(FrontEnd))
+
+# Installation av DFile
+
