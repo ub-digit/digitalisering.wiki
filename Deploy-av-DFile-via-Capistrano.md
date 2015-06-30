@@ -37,10 +37,10 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
 
 3. Öppna config/deploy/production.rb och gör följande ändringar:
- 1. Byt ut 'stagingserver.com' till den domän/IP som dFlow ska köras ifrån
- 2. Byt ut 'user' till den användare som kör dFile (Samma som under serverinstallationen lämpligen)
+ 1. Byt ut 'stagingserver.com' till den domän/IP som DFile ska köras ifrån
+ 2. Byt ut 'user' till den användare som kör DFile (Samma som under serverinstallationen lämpligen)
  3. Byt ut '/remote/path/to/app' till den absoluta sökvägen på servern där appen ska placeras.
- 4. Byt ut 'user' i '/home/user/tmp' till den användare som ska köra dFile.
+ 4. Byt ut 'user' i '/home/user/tmp' till den användare som ska köra DFile.
 
 ## Skapa konfigurationsfil för api-nycklar och liknande
 
@@ -50,13 +50,15 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
 2. Ändra värden i filen (Komplett dokumentation om den här konfigurationsfilen skrivs separat från installationsdokumentationen.)
  1. Ange sökvägar där applikationen kan skapa/finna paket inom olika kategorier:
-   1. 
- 2. Ange adress samt api nyckel till dFile, ifall den applikationen används som filhanterare. Uppsättning av dFile dokumenteras separat.
- 3. Ange vilka api-användare som ska finnas (api_key_users). Värdet består av en lista av api_keys, som vardera kan ha ett eget användarnamn och en egen roll med olika rättigheter (Rättigheter specificeras i config.yml). För att få igång applikationen kan ursprungsvärdet användas.
+   1. PROCESSING -> Jobb som för tillfället är under arbete, inklusive work-filer som ej ska sparas. (Används ej för tillfället)
+   2. PACKAGING -> Ofärdiga paket där filer läggs kontinuerligt till dess att paketet är komplett
+   3. STORE -> Här hamnar färdiga paket för slutlagring.
+   4. TRASH -> Här hamnar paket för jobb som startats om eller raderats.
+ 2. Ange vilke api-nyckel som ska gälla för DFile, för åtkomst från ex. DFlow, script, andra applikationer et c.
 
 3. Kopiera filen till produktionsservern
 
-    scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml
+    ``scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml``
 
 ## Definiera användare via passwd fil
 
