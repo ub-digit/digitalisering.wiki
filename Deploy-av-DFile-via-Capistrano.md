@@ -35,7 +35,6 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
     cp config/deploy/production.rb.sample config/deploy/production.rb
 
-
 3. Öppna config/deploy/production.rb och gör följande ändringar:
  1. Byt ut 'stagingserver.com' till den domän/IP som DFile ska köras ifrån
  2. Byt ut 'user' till den användare som kör DFile (Samma som under serverinstallationen lämpligen)
@@ -58,23 +57,7 @@ På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomfö
 
 3. Kopiera filen till produktionsservern
 
-    ``scp config/config_secret.yml <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/config_secret.yml``
-
-## Definiera användare via passwd fil
-
-Då användare skapas via DFlow gränssnittet, förutsätts att användaren redan finns registrerad och autentisieras via den externa tjänst som hänvisas till i config/config_secret.yml
-
-För att skapa användare som ska kunna logga in utan att behöva logga in via en sådan tjänst, läggs användarna in i config/passwd. 
-
-1. Kopiera filen config/passwd.sample till config/passwd
-
-    cp config/passwd.sample config/passwd
-2. Skapa användare genom att anropa scriptet add_user.rb
-
-    ./add_user.rb
-3. Kopiera filen till produktionsservern
-
-    scp config/passwd <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/passwd
+    ``scp config/initializers/config.rb <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/initializers/config.rb``
 
 # Testa ifall capistrano är fullt och korrekt konfigurerat
 
@@ -82,8 +65,12 @@ För att testa konfigurationen kör deploy kommandot följt av ':check'. Detta u
 
     cap production deploy:check
 
-# Produktionssätt DFlow
+# Produktionssätt DFile
 
 Kommandot 'cap production deploy' kommer att genomföra en produktionssättning enligt regelverket som är definierat i config/deploy/production.rb. Ifall santliga steg går igenom har scriptet fungerat, vissa felmeddelanden kan uppstå under scriptets gång, detta är normalt och inte kritiskt.
 
     cap production deploy
+
+# Skapa apache-config
+
+Se DFlow server konfiguration
