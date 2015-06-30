@@ -12,3 +12,4 @@ Nedan följer ett antal dokument som beskriver hur installation av DFlow samt DF
 
 # Installation av DFile
 
+[Deploy av dFile via Capistrano](https://github.com/ub-digit/digitalisering/wiki/Deploy-av-DFile-via-Capistrano)
