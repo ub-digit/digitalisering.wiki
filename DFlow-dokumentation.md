@@ -10,6 +10,8 @@ Nedan följer ett antal dokument som beskriver hur installation av DFlow samt DF
 
 [Deploy av dFlow_ember (FrontEnd)](https://github.com/ub-digit/digitalisering/wiki/Deploy-av-DFlow_ember-(FrontEnd))
 
+Konfiguration av autentisiering
+
 # Installation av DFile
 
 [Deploy av dFile via Capistrano](https://github.com/ub-digit/digitalisering/wiki/Deploy-av-DFile-via-Capistrano)
