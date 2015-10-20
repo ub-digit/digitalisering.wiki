@@ -30,6 +30,10 @@ Goda instruktioner finns här:
 
     npm install -g bower
 
+**Installera ember-cli**
+
+    npm install -g ember-cli
+
 **Klona repositoriet**
 
 1. Öppna en terminal
