@@ -23,6 +23,7 @@ Goda instruktioner finns här:
 [https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps#installation](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-with-nvm-node-version-manager-on-a-vps#installation)
 
 **OBS** Nedanstående instrultioner är för närvarande enbart testat med Node v0.12.4 , installera denna via nvm mha **nvm install 0.12.4** för att göra samma sak.
+
 **Installera NPM**
 
     npm install -g npm
