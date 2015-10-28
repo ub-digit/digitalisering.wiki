@@ -39,7 +39,7 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 ### Installera korrekt ruby version för dFlow
 
     rvm install 2.1.5
-    rvm use 2.1.5 ++default
+    rvm use 2.1.5 --default
 
 ## Installera PostgreSQL
 
