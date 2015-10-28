@@ -53,8 +53,7 @@ Om du får meddelande om add kluster ej existerar, kör följande:
 
 ### Skapa användare
     sudo su - postgres
-
-createuser <username> --createdb --createrole --pwprompt``
+    createuser <username> --createdb --createrole --pwprompt
 
 ### Skapa databas
     createdb dflow_production
