@@ -107,14 +107,10 @@ Byt ut följande information i filen:
 4. Byt ut secret key base mot en genererad nyckel, kör ``rake secret`` från rails root för att skapa en sådan.
 
 
-Stäng av standardsiten
-
-    sudo a2dissite 000-default
-
 Aktivera dflow
 
     sudo a2ensite dflow
 
 Ladda om apache
 
-    sudo service apache2 restart
+    sudo service apache2 reload
