@@ -7,6 +7,7 @@ Dokumentationen nedan går igenom steg för steg hur följande servermiljö inst
 * Ruby 2.3.1
 * NVM 0.31.4
 * Node 6.3.1
+* Redis 3.0.6
 
 Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
@@ -98,6 +99,10 @@ Starta om postgresql
 Installera extension som behövs för att köra postgres via rails
 
     sudo apt-get install libpq-dev
+
+## Installera Redis
+
+    sudo apt-get install redis-server
 
 ##Installera Apache
 
