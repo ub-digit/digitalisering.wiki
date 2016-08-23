@@ -130,39 +130,9 @@ Lägg till passenger-config i /etc/apache2/apache2.conf
 
 **OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
 
-Skapa config filen för dflow
-
-    /etc/apache2config/sites-available/dflow.conf
-
-Utgå från följande filinnehåll:
-
-    <VirtualHost *:80>
-      ServerName www.yourhost.com
-      DocumentRoot /apps/dFlow/current/public
-      PassengerRuby /usr/local/rvm/gems/ruby-2.3.1/wrappers/ruby
-      SetEnv SECRET_KEY_BASE <nyckel från 'rake secret'>
-      RailsEnv production
-      <Directory /apps/dFlow/current/public>
-         AllowOverride all
-         Options -MultiViews
-         Require all granted
-      </Directory>
-   </VirtualHost>
-
-Byt ut följande information i filen:
-
-1. ServerName - Domännamn för dFlow
-2. PassengerRuby - Kan kopieras från 'which ruby'
-4. Byt ut secret key base mot en genererad nyckel, kör ``rake secret`` från rails root för att skapa en sådan.
-
-
 Stäng av standardsiten
 
     sudo a2dissite 000-default
-
-Aktivera dflow
-
-    sudo a2ensite dflow
 
 Ladda om apache
 
