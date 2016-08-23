@@ -48,6 +48,23 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
     gem update --system
     gem install bundle
 
+## Installera NVM och Node
+
+### Installera NVM
+Följ instruktionerna på https://github.com/creationix/nvm för senaste versionen. För tillfälletgäller följande:
+
+    curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | bash
+
+Logga ut och in igen
+
+### Installera Node
+
+    nvm install 6.3.1
+
+### Installera bower
+
+   npm install -g bower
+
 ## Installera PostgreSQL
 
     sudo apt-get install postgresql postgresql-contrib
