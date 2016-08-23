@@ -1,63 +1,68 @@
-# Om DFile
-
-DFile är en ruby-on-rails applikation byggd för att kunna ta hand om all filhantering som behövs i samband med DFlow och ex. DScript eller andra skriptbibliotek. 
-
-En fördel med att använda DFile är att endast en applikation behöver ha tillgång till, och finnas nära lagringsytan. Det finns dock inget krav från DFlows sida att använda DFile.
-
 # Om Capistrano
 
 Capistrano är ett ruby/rake baserat automatiseringsskript, byggt för att förenkla deploy-förfaranden. Då det finns färdigbyggda stöd för just Rails-applikationer, har vi valt detta verktyg för att uppgradera våra servrar med nya versioner av DFile.
 
 Dokumentation om Capistrano hittar ni här: [http://capistranorb.com/](http://capistranorb.com/)
 
-Deploy via Capistrano sker normalt lokalt från en utvecklingsmaskin, så det är det förfarandet som jag kommer att gå igenom här. Det går säkerligen att använda Capistrano direkt från en produktionsserver också, men det låter jag er laborera med själva ifall intresse finns (och gärna tillföra erfarenheterna till denna delen av wikin!).
+Deploy via Capistrano kan ske från en lokal utvecklingmaskin, eller direkt från en produktionsserver. Det är det senare som kommer att utgöra exemplet nedan, men går även bra att applicera på en lokal maskin. Tänk isåfall på att installera rvm och ruby enligt instruktionerna för serverinstallation på den lokala maskinen.
 
-# Förbered lokala filer
-## Hämta hem DFile från github
-På din **lokala** maskin (förutsätter linux/mac, har inte testat att genomföra en deploy från Windows)
-1. Öppna en terminal
-2. Gå till lämplig mapp
-3. Klona repositoryt från git, via SSH eller HTTPS
+# Förbered filer
+## Skapa katalogen /apps
+    sudo mkdir /apps
+    sudo chown <användarnamn> /apps
 
-    SSH: 
-    git clone git@github.com:ub-digit/dFile.git
+## Gå till hemkatalogen
 
-    HTTPS: 
+    cd ~
+
+## Klona dFile från github
+ 
     git clone https://github.com/ub-digit/dFile.git
-
-
-## Skapa konfigurationsfil för capistrano
-1. Gå till dFile mappen
-
     cd dFile
 
-2. Kopiera filen config/deploy/production.rb.sample till production.rb
+## Installera gemset
 
-    cp config/deploy/production.rb.sample config/deploy/production.rb
+    bundle install
 
-3. Öppna config/deploy/production.rb och gör följande ändringar:
- 1. Byt ut 'stagingserver.com' till den domän/IP som DFile ska köras ifrån
- 2. Byt ut 'user' till den användare som kör DFile (Samma som under serverinstallationen lämpligen)
- 3. Byt ut '/remote/path/to/app' till den absoluta sökvägen på servern där appen ska placeras.
- 4. Byt ut 'user' i '/home/user/tmp' till den användare som ska köra DFile.
+## Skapa konfigurationsfil för capistrano
 
-## Skapa konfigurationsfil för api-nycklar och liknande
+Kopiera filen config/deploy.yml.sample till config/deploy.yml
+
+    cp config/deploy.yml.sample config/deploy.yml
+
+Öppna config/deploy.yml och gör följande ändringar:
+    host: localhost <ifall deploy sker från en annan dator än produktionsservern, ange serverns hostnamn>
+    user: <användarnamn>
+    port: <SSH port, 22 är default>
+    path: <Sökväg till appen, lämna oförändrad som "/apps/dFile" för att följa denna dokumentation>
+
+## Skapa Capistrano mappstruktur
+
+    cap production deploy:check (Kommer att misslyckas, vilket är förväntat)
+
+## Skapa konfigurationsfil för redis
+
+1. Kopiera filen config/redis.yml.sample till config/redis.yml
+
+    cp config/redis.yml.sample config/redis.yml
+
+2. Kopiera filen till app-katalogen
+
+    ``cp config/redis.yml /apps/dFile/shared/config/redis.yml``
+
+## Skapa konfigurationsfil
 
 1. Kopiera filen config/initializers/config.rb.sample till config/initializers/config.rb
 
-    cp config/initializers/config.rb.sample config/initializers/config.rb
+    cp config/initializers/config.rb.sample config/initializers/config.rb``
 
-2. Ändra värden i filen (Komplett dokumentation om den här konfigurationsfilen skrivs separat från installationsdokumentationen.)
- 1. Ange sökvägar där applikationen kan skapa/finna paket inom olika kategorier:
-   1. PROCESSING -> Jobb som för tillfället är under arbete, inklusive work-filer som ej ska sparas. (Används ej för tillfället)
-   2. PACKAGING -> Ofärdiga paket där filer läggs kontinuerligt till dess att paketet är komplett
-   3. STORE -> Här hamnar färdiga paket för slutlagring.
-   4. TRASH -> Här hamnar paket för jobb som startats om eller raderats.
- 2. Ange vilke api-nyckel som ska gälla för DFile, för åtkomst från ex. DFlow, script, andra applikationer et c.
+2. Ändra följande uppgifter i konfig-filen:
+    Sökvägar till prefix som kommer att användas via dFlow (ex. PROCESSING, PACKAGING, STORE)
+    api_key : vilken nyckel som ska användas vid kommunikation med dFile.
 
-3. Kopiera filen till produktionsservern
+3. Kopiera filen till app-katalogen
 
-    ``scp config/initializers/config.rb <remote-user>@<server-adress/ip>:/<sökväg till dFlow på servern>/shared/config/initializers/config.rb``
+    ``cp config/initializers/config.rb /apps/dFlow/shared/config/initializers/config.rb``
 
 # Testa ifall capistrano är fullt och korrekt konfigurerat
 
@@ -67,10 +72,41 @@ För att testa konfigurationen kör deploy kommandot följt av ':check'. Detta u
 
 # Produktionssätt DFile
 
-Kommandot 'cap production deploy' kommer att genomföra en produktionssättning enligt regelverket som är definierat i config/deploy/production.rb. Ifall santliga steg går igenom har scriptet fungerat, vissa felmeddelanden kan uppstå under scriptets gång, detta är normalt och inte kritiskt.
+Kommandot 'cap production deploy' kommer att genomföra en produktionssättning enligt regelverket som är definierat i config/deploy.rb. Ifall santliga steg går igenom har scriptet fungerat, vissa felmeddelanden kan uppstå under scriptets gång, detta är normalt och inte kritiskt.
 
     cap production deploy
 
-# Skapa apache-config
+# Skapa Apache config
+Skapa config filen för dFile
 
-Se DFlow server konfiguration
+    /etc/apache2config/sites-available/dfile.conf
+
+Utgå från följande filinnehåll:
+
+    <VirtualHost *:80>
+      ServerName www.yourhost.com
+      DocumentRoot /apps/dFile/current/public
+      PassengerRuby /usr/local/rvm/gems/ruby-2.3.1/wrappers/ruby
+      SetEnv SECRET_KEY_BASE <nyckel från 'rake secret'>
+      RailsEnv production
+      <Directory /apps/dFile/current/public>
+         AllowOverride all
+         Options -MultiViews
+         Require all granted
+      </Directory>
+   </VirtualHost>
+
+Byt ut följande information i filen:
+
+1. ServerName - Domännamn för dFile
+2. PassengerRuby - Kan kopieras från 'which ruby'
+4. Byt ut secret key base mot en genererad nyckel, kör ``rake secret`` från repositoriets root för att skapa en sådan.
+
+
+Aktivera dflow
+
+    sudo a2ensite dfile
+
+Ladda om apache
+
+    sudo service apache2 reload
