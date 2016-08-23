@@ -1,10 +1,12 @@
 Dokumentationen nedan går igenom steg för steg hur följande servermiljö installeras för att köra DFlow.
-* Ubuntu 14.04.2
-* PostgreSQL 9.3
-* Apache 2.4.7
-* Phusion Passenger 5.0.11
-* RVM 1.26.11
-* Ruby 2.1.5
+* Ubuntu 16.04.1
+* PostgreSQL 9.5.4
+* Apache 2.4.18
+* Phusion Passenger 5.0.30
+* RVM 1.27.0
+* Ruby 2.3.1
+* NVM 0.31.4
+* Node 6.3.1
 
 Var uppmärksam på detta ifall er miljö kräver andra lösningar.
 
@@ -38,8 +40,13 @@ RVM är ett verktyg för att hantera olika versioner av ruby. RVM är det rekomm
 
 ### Installera korrekt ruby version för dFlow
 
-    rvm install 2.1.5
-    rvm use 2.1.5 --default
+    rvm install 2.3.1
+    rvm use 2.3.1 --default
+
+### Uppdatera rubygems och installera bundler
+
+    gem update --system
+    gem install bundle
 
 ## Installera PostgreSQL
 
@@ -49,7 +56,7 @@ Om du får ett Locale error, lägg till följande i slutet på "/etc/environment
     LC_ALL="en_US.utf-8"
 
 Om du får meddelande om add kluster ej existerar, kör följande: 
-    sudo pg_createcluster 9.3 main --start
+    sudo pg_createcluster 9.5 main --start
 
 ### Skapa användare
     sudo su - postgres
@@ -59,12 +66,12 @@ Om du får meddelande om add kluster ej existerar, kör följande:
     createdb dflow_production
 
 Lägg till följande i /etc/postgresql/9.3/main/pg_hba.conf för att ge samtliga interna anslutningar tillgång till databasen. 
-OBS: Detta är inte nödvändigtvis rekommenderad praxis, sätt upp produktionsdatabaser i samråd med systemarkitekt!
+OBS: Detta är inte nödvändigtvis rekommenderad praxis, sätt upp produktionsdatabaser i samråd med driftsansvarig!
 
     ``
     host    all             all             127.0.0.1/32            trust
+    host    all             all             ::1/128                 trust
     ..
-** OBS - trust kan krävas på ytterligare rader i konfigurationen, ska försöka reda ut vad som krävs exakt.**
 
 Starta om postgresql
 
@@ -85,28 +92,19 @@ Installera passenger
 
     sudo apt-get install libcurl4-openssl-dev
 
-    sudo apt-get install apache2-threaded-dev
+    sudo apt-get install apache2-dev
 
     passenger-install-apache2-module
 
 Ifall du promptas att installera missing libraries, följ instruktionerna.
 
-Skapa filen /etc/apache2/mods-available/passenger.load med följande innehåll:
+Lägg till passenger-config i /etc/apache2/apache2.conf
 
-    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11/buildout/apache2/mod_passenger.so
-
-**OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
-
-Skapa filen /etc/apache2/mods-available/passenger.conf med följande innehåll:
-
-    <IfModule mod_passenger.c>
-     PassengerRoot /usr/local/rvm/gems/ruby-2.1.5/gems/passenger-5.0.11
-     PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
-    </IfModule>
-
-Aktivera passenger
-
-    sudo a2enmod passenger
+    LoadModule passenger_module /usr/local/rvm/gems/ruby-2.3.1/gems/passenger-5.0.30/buildout/apache2/mod_passenger.so
+       <IfModule mod_passenger.c>
+         PassengerRoot /usr/local/rvm/gems/ruby-2.3.1/gems/passenger-5.0.30
+         PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.3.1/wrappers/ruby
+       </IfModule>
 
 **OBS: Innehållet kan skilja sig beroende på ruby version och rvm installation, korrekt innehåll beskrivs vid slutet av passenger installationen.**
 
@@ -118,18 +116,14 @@ Utgå från följande filinnehåll:
 
     <VirtualHost *:80>
       ServerName www.yourhost.com
-      # !!! Be sure to point DocumentRoot to 'public'!
-      DocumentRoot /somewhere/public
-      PassengerRuby /usr/local/rvm/gems/ruby-2.1.5/wrappers/ruby
+      DocumentRoot /apps/dFlow/current/public
+      PassengerRuby /usr/local/rvm/gems/ruby-2.3.1/wrappers/ruby
       SetEnv SECRET_KEY_BASE <nyckel från 'rake secret'>
       RailsEnv production
-      <Directory /somewhere/public>
-         # This relaxes Apache security settings.
+      <Directory /apps/dFlow/current/public>
          AllowOverride all
-         # MultiViews must be turned off.
          Options -MultiViews
-         # Uncomment this if you're on Apache >= 2.4:
-         #Require all granted
+         Require all granted
       </Directory>
    </VirtualHost>
 
@@ -137,7 +131,6 @@ Byt ut följande information i filen:
 
 1. ServerName - Domännamn för dFlow
 2. PassengerRuby - Kan kopieras från 'which ruby'
-3. DocumentRoot, Directory - Ska peka på <dflow-mappen>/current/public
 4. Byt ut secret key base mot en genererad nyckel, kör ``rake secret`` från rails root för att skapa en sådan.
 
 
