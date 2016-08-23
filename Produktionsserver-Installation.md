@@ -63,7 +63,7 @@ Logga ut och in igen
 
 ### Installera bower
 
-   npm install -g bower
+    npm install -g bower
 
 ## Installera PostgreSQL
 
